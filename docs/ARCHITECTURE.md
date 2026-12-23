@@ -23,12 +23,20 @@ made.
 
 - `boot/arm64/start.S` exports a placeholder that returns immediately. It
   does not initialize a device or start a kernel.
-- `kernel/kernel.c` and `kernel/include/obtius/kernel.h` are scaffolding;
-  no kernel services or public kernel interfaces are implemented.
+- `kernel/entry.c` defines a C entry symbol that calls the separate
+  `obti_kernel_initialize` routine in `kernel/kernel.c`. Initialization is
+  intentionally empty, and the boot placeholder does not call this entry.
+- `kernel/include/obtius/` contains public C and ARM64 type definitions.
+  The interrupt and memory headers declare future interfaces only; they
+  have no implementations or linked behavior.
 - `drivers/`, `interface/`, `terminal/`, `system/`, `apps/`, and `tools/`
   are reserved areas, not implemented subsystems.
 - The Makefile can compile source objects with an AArch64 cross compiler.
   Object compilation does not link a kernel image or make the OS bootable.
+
+The ARM64 types describe fixed-width integer representations for the
+architecture target. They do not define a device memory map, physical address
+width, interrupt controller, or startup/entry handoff contract.
 
 ## Intended separation
 

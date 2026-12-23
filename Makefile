@@ -6,6 +6,7 @@ BUILD_DIR ?= build
 KERNEL_CFLAGS := -std=c11 -ffreestanding -fno-builtin -nostdlib \
 	-Wall -Wextra -Werror -Ikernel/include
 ASM_CFLAGS := -ffreestanding -nostdlib
+HOST_TEST_CFLAGS := -std=c11 -Wall -Wextra -Werror -Ikernel/include
 
 KERNEL_SOURCES := kernel/entry.c kernel/kernel.c
 KERNEL_HEADERS := $(wildcard kernel/include/obtius/*.h) \
@@ -13,7 +14,7 @@ KERNEL_HEADERS := $(wildcard kernel/include/obtius/*.h) \
 KERNEL_OBJECTS := $(patsubst kernel/%.c,$(BUILD_DIR)/%.o,$(KERNEL_SOURCES))
 OBJECTS := $(KERNEL_OBJECTS) $(BUILD_DIR)/start.o
 
-.PHONY: all check-c clean
+.PHONY: all check-c check-boot clean
 
 all: $(OBJECTS)
 
@@ -29,5 +30,10 @@ $(BUILD_DIR)/start.o: boot/arm64/start.S | $(BUILD_DIR)
 check-c:
 	$(HOST_CC) $(KERNEL_CFLAGS) -fsyntax-only $(KERNEL_SOURCES)
 
+check-boot: | $(BUILD_DIR)
+	$(HOST_CC) $(HOST_TEST_CFLAGS) $(KERNEL_SOURCES) \
+		tests/boot_info_test.c -o $(BUILD_DIR)/boot_info_test
+	$(BUILD_DIR)/boot_info_test
+
 clean:
-	rm -f $(OBJECTS)
+	rm -f $(OBJECTS) $(BUILD_DIR)/boot_info_test

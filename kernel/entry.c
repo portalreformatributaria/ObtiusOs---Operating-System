@@ -1,6 +1,6 @@
 #include "obtius/kernel.h"
 
-void obti_kernel_entry(void)
+obti_status_t obti_kernel_entry(const struct obti_boot_info *boot_info)
 {
-    obti_kernel_initialize();
+    return obti_kernel_initialize(boot_info);
 }

@@ -4,7 +4,7 @@
 #include "obtius/types.h"
 
 typedef obti_u64 obti_word_t;
-typedef obti_u64 obti_size_t;
+typedef unsigned long obti_size_t;
 
 _Static_assert(sizeof(obti_word_t) == 8, "ARM64 words must be 64 bits");
 

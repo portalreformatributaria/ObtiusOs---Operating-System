@@ -23,9 +23,10 @@ made.
 
 - `boot/arm64/start.S` exports a placeholder that returns immediately. It
   does not initialize a device or start a kernel.
-- `kernel/entry.c` defines a C entry symbol that calls the separate
-  `obti_kernel_initialize` routine in `kernel/kernel.c`. Initialization is
-  intentionally empty, and the boot placeholder does not call this entry.
+- `kernel/entry.c` defines an internal AAPCS64 C entry accepting a versioned
+  boot-info pointer in `x0`. `kernel/kernel.c` validates its version, size,
+  reserved fields, and memory-region descriptors. The boot placeholder does
+  not call this entry, and validation does not initialize hardware or memory.
 - `kernel/include/obtius/` contains public C and ARM64 type definitions.
   The interrupt and memory headers declare future interfaces only; they
   have no implementations or linked behavior.
@@ -35,8 +36,10 @@ made.
   Object compilation does not link a kernel image or make the OS bootable.
 
 The ARM64 types describe fixed-width integer representations for the
-architecture target. They do not define a device memory map, physical address
-width, interrupt controller, or startup/entry handoff contract.
+architecture target. The boot-info structure defines an internal C handoff
+contract, not a device memory map source or bootloader protocol. Physical
+address width, interrupt controller, initial exception level, MMU state,
+interrupt mask state, and startup stack are not defined.
 
 ## Intended separation
 

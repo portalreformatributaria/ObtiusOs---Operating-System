@@ -23,7 +23,8 @@ _Static_assert(sizeof(obti_u64) == 8, "obti_u64 must be 64 bits");
 
 typedef enum {
     OBTI_STATUS_OK = 0,
-    OBTI_STATUS_NOT_IMPLEMENTED = 1
+    OBTI_STATUS_NOT_IMPLEMENTED = 1,
+    OBTI_STATUS_INVALID_ARGUMENT = 2
 } obti_status_t;
 
 #endif

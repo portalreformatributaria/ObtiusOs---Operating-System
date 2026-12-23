@@ -1,0 +1,43 @@
+# ObtiusOS Architecture
+
+## Project direction
+
+ObtiusOS is intended to be an independent mobile operating system. The
+planned kernel is **ObtiKernel**, with a hybrid kernel architecture and an
+ARM64/AArch64 processor target. C is the primary implementation language;
+assembly is reserved for low-level startup.
+
+The planned graphical interface is **ObtiUI**. Its visual direction is
+minimalist, using white and gray with light and dark modes. **ObtiTerminal**
+is the planned terminal environment. These are goals and do not describe
+implemented features.
+
+## Planned hardware target
+
+The Snapdragon 8 Elite Gen 6 is a planned target only. The repository
+contains no device drivers, board support package, verified hardware
+compatibility, or device-specific boot protocol. No compatibility claim is
+made.
+
+## Current repository state
+
+- `boot/arm64/start.S` exports a placeholder that returns immediately. It
+  does not initialize a device or start a kernel.
+- `kernel/kernel.c` and `kernel/include/obtius/kernel.h` are scaffolding;
+  no kernel services or public kernel interfaces are implemented.
+- `drivers/`, `interface/`, `terminal/`, `system/`, `apps/`, and `tools/`
+  are reserved areas, not implemented subsystems.
+- The Makefile can compile source objects with an AArch64 cross compiler.
+  Object compilation does not link a kernel image or make the OS bootable.
+
+## Intended separation
+
+The target architecture is a hybrid kernel: kernel-resident mechanisms and
+services will coexist with isolated system components where appropriate.
+The specific boundaries, IPC model, memory model, and privilege transitions
+remain undecided and require design and implementation before they can be
+considered architecture facts.
+
+Startup must eventually follow a selected device boot protocol and establish
+the processor state, memory map, and handoff contract required by ObtiKernel.
+Those requirements are not defined by the current placeholder.

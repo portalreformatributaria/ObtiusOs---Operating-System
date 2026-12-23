@@ -13,6 +13,8 @@ verified.
 ## 2. Implement minimal kernel foundations
 
 - Add a real AArch64 entry path and a documented handoff to ObtiKernel.
+- Establish the initial C entry/initialization boundary and public header
+  structure; these declarations do not yet implement kernel services.
 - Define kernel interfaces and implement the first verified kernel
   mechanisms.
 - Document which components run in kernel space and which are isolated,

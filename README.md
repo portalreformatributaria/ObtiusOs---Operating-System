@@ -12,8 +12,9 @@ implemented in this repository.
 
 The long-term target is the Snapdragon 8 Elite Gen 6, but no support,
 drivers, or device compatibility have been implemented or verified. The
-current ARM64 startup source is a placeholder and does not boot a device.
-This repository does not yet produce a bootable operating system image.
+current ARM64 startup source is a placeholder and does not call the initial
+C kernel entry. The C entry and initialization boundary are scaffolding;
+they do not initialize hardware or make this repository bootable.
 
 **Developer:** Deivid
 
@@ -31,11 +32,14 @@ This repository does not yet produce a bootable operating system image.
 
 ## Build checks
 
-Run `make check-c` to check the current C source with a host C compiler. Run
-`make` to compile the C and ARM64 assembly objects with an AArch64 cross
-compiler (by default, `aarch64-linux-gnu-gcc`). Set `CROSS_COMPILE` to use a
-different toolchain prefix.
+Run `make check-c` to syntax-check the kernel C sources with a host C
+compiler. Run `make` to compile the kernel C objects and ARM64 assembly
+object separately with an AArch64 cross compiler (by default,
+`aarch64-linux-gnu-gcc`). Set `CROSS_COMPILE` to use a different toolchain
+prefix.
 
-These checks do not link a kernel image or demonstrate that ObtiusOS can boot
-on a phone. See [the architecture document](docs/ARCHITECTURE.md) and
+The interrupt and memory headers declare future interfaces only; no
+implementations are linked. These checks do not link a kernel image or
+demonstrate that ObtiusOS can boot on a phone. See
+[the architecture document](docs/ARCHITECTURE.md) and
 [the roadmap](docs/ROADMAP.md) for current scope and planned work.
